@@ -1,0 +1,75 @@
+{
+  "name": "fmcg",
+  "version": "1.0.0",
+  "description": "AgroVista",
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"wait-on http://localhost:5173 &&  electron .\"",
+    "start": "npm run build:frontend &&  electron .",
+    "build:frontend": "cd frontend && npm run build",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start-backend": "cd backend && node src/index.js",
+    "build": "npm run build:frontend && electron-builder"
+  },
+  "keywords": [],
+  "author": "Indula Madhubhashana",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "mime-types": "^3.0.1",
+    "mongoose": "^8.18.1",
+    "node-machine-id": "^1.1.12",
+    "puppeteer": "^24.22.3",
+    "sanitize-filename": "^1.6.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^37.2.3",
+    "electron-builder": "^24.13.3",
+    "electron-reload": "^2.0.0-alpha.1",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.example.ims.fmcg",
+    "files": [
+      "main.js",
+      "preload.js",
+      "frontend/dist/**/*",
+      "node_modules",
+      "package.json",
+      "asserts/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "uninstallDisplayName": "FMCG Management System",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "FMCG Management System"
+    }
+  }
+}
